@@ -1,0 +1,11 @@
+.env
+.sqlite3
+__pycache__/
+*.pyc
+*.sqlite
+instance/
+.envrc
+.vscode/
+.DS_Store
+logs/
+*.bin

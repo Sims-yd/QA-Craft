@@ -1,11 +1,10 @@
 fastapi
 uvicorn
 streamlit
-langchain
-chromadb
-sentence-transformers
-selenium
-beautifulsoup4
 python-multipart
 requests
 pandas
+google-generativeai
+chromadb
+sentence-transformers
+pymupdf

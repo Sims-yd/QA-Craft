@@ -1,0 +1,4 @@
+UI/UX Guidelines:
+
+1. Form validation errors must be displayed in red text.
+2. The 'Pay Now' button must be green.

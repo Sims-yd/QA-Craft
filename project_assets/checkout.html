@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QACraft Shop - Checkout</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 20px; }
+        .product { border: 1px solid #ddd; padding: 10px; margin-bottom: 10px; display: flex; justify-content: space-between; align-items: center; }
+        .cart-summary { background-color: #f9f9f9; padding: 20px; margin-top: 20px; }
+        .form-group { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; }
+        input[type="text"], input[type="email"] { width: 100%; padding: 8px; box-sizing: border-box; }
+        .error { color: red; font-size: 0.9em; display: none; }
+        #pay-now { background-color: green; color: white; padding: 10px 20px; border: none; cursor: pointer; font-size: 1.1em; }
+        #pay-now:hover { background-color: darkgreen; }
+    </style>
+</head>
+<body>
+
+    <h1>Checkout</h1>
+
+    <div id="products">
+        <div class="product">
+            <span>Wireless Headphones - $100</span>
+            <button class="add-to-cart" data-price="100">Add to Cart</button>
+        </div>
+        <div class="product">
+            <span>Smart Watch - $200</span>
+            <button class="add-to-cart" data-price="200">Add to Cart</button>
+        </div>
+        <div class="product">
+            <span>Laptop Stand - $50</span>
+            <button class="add-to-cart" data-price="50">Add to Cart</button>
+        </div>
+    </div>
+
+    <div class="cart-summary">
+        <h2>Cart Summary</h2>
+        <div id="cart-items"></div>
+        <p>Total: $<span id="total-price">0</span></p>
+        
+        <div class="form-group">
+            <label for="discount-code">Discount Code:</label>
+            <input type="text" id="discount-code" placeholder="Enter code">
+            <button id="apply-discount">Apply</button>
+        </div>
+    </div>
+
+    <form id="checkout-form">
+        <h2>Shipping Details</h2>
+        <div class="form-group">
+            <label for="name">Full Name:</label>
+            <input type="text" id="name" required>
+        </div>
+        <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="email" id="email" required>
+        </div>
+        <div class="form-group">
+            <label for="address">Address:</label>
+            <input type="text" id="address" required>
+        </div>
+
+        <h2>Shipping Method</h2>
+        <div class="form-group">
+            <label><input type="radio" name="shipping" value="standard" checked> Standard (Free)</label>
+            <label><input type="radio" name="shipping" value="express"> Express ($10)</label>
+        </div>
+
+        <h2>Payment Method</h2>
+        <div class="form-group">
+            <label><input type="radio" name="payment" value="credit_card" checked> Credit Card</label>
+            <label><input type="radio" name="payment" value="paypal"> PayPal</label>
+        </div>
+
+        <button type="submit" id="pay-now">Pay Now</button>
+    </form>
+
+    <script>
+        // Simple cart logic for demonstration
+        let total = 0;
+        document.querySelectorAll('.add-to-cart').forEach(button => {
+            button.addEventListener('click', (e) => {
+                const price = parseInt(e.target.dataset.price);
+                total += price;
+                document.getElementById('total-price').innerText = total;
+            });
+        });
+
+        document.getElementById('checkout-form').addEventListener('submit', (e) => {
+            e.preventDefault();
+            alert('Order placed!');
+        });
+    </script>
+</body>
+</html>
