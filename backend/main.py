@@ -14,7 +14,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-app = FastAPI(title="QACraft Backend (Real AI)")
+app = FastAPI(title="QACraft Backend")
 
 # --- Configuration ---
 CHROMA_DB_DIR = "./chroma_db"
